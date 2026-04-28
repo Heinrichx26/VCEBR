@@ -53,6 +53,18 @@ python src/smoke_test_dual_queue_policy.py
 
 The smoke test runs one seed on the first-quarter cohort and writes a compact JSON summary to `results/aviation_main/`.
 
+## Minimal reproduction path
+
+Run the public aviation pipeline in this order:
+
+```bash
+python src/prepare_bts_aviation_dataset.py
+python src/smoke_test_dual_queue_policy.py
+python src/run_aviation_main_experiment.py
+```
+
+The first command builds the processed BTS cohorts, the second checks that the routing pipeline runs end to end, and the third produces the main multi-seed aviation comparison tables under `results/aviation_main/`.
+
 ## Main experiment scripts
 
 - `src/run_aviation_main_experiment.py`: main multi-seed policy comparison
@@ -71,6 +83,8 @@ Install the dependencies with:
 ```bash
 pip install -r requirements.txt
 ```
+
+The main experiments use LightGBM. The scorer-robustness script also uses XGBoost and CatBoost.
 
 ## Reproducibility scope
 
